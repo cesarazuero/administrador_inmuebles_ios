@@ -6,5 +6,5 @@
 //
 
 enum RegisterDamagePaymentEvent {
-    case damage, payment, call, sendEmail, sendWhatsApp, registerWater, registerGas, registerEnergy
+    case damage, payment, call, sendEmail, sendWhatsApp, registerWater, registerGas, registerEnergy, shareAd
 }

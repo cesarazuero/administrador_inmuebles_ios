@@ -11,15 +11,18 @@ struct ItemHuGridUIView: View {
     let huName: String
     let tenantName: String
     let id: String
+    let hasPromotionalAd: Bool
     let onEventSelected: (RegisterDamagePaymentEvent) -> Void
     
     init(huName: String,
          tenantName: String,
          id: String,
+         hasPromotionalAd: Bool,
          onEventSelected: @escaping (RegisterDamagePaymentEvent) -> Void) {
         self.huName = huName
         self.tenantName = tenantName
         self.id = id
+        self.hasPromotionalAd = hasPromotionalAd
         self.onEventSelected = onEventSelected
     }
     
@@ -47,7 +50,8 @@ struct ItemHuGridUIView: View {
             
             Spacer()
             
-            MenuRegisterDamageAndPaymentUIView(onEventSelected: { event in
+            MenuRegisterDamageAndPaymentUIView(isShareAdEnabled: hasPromotionalAd,
+                                               onEventSelected: { event in
                 onEventSelected(event)
             })
         }
@@ -58,6 +62,7 @@ struct ItemHuGridUIView: View {
     ItemHuGridUIView(huName: "Primavera",
                      tenantName: "Jose Roa",
                      id: "123456",
+                     hasPromotionalAd: true,
                      onEventSelected: { event in })
         .preferredColorScheme(.dark)
 }

@@ -13,6 +13,8 @@ class DetailEstateViewModel {
     var presentRegisterPaymentSheet = false
     var damageViewModel: RecordDamageViewModel?
     var paymentViewModel: RecordPaymentViewModel?
+    var presentShareAd = false
+    private(set) var adShareItems: [Any] = []
     private let router: Router
     
     init(estate: Estate, router: Router) {
@@ -40,6 +42,17 @@ class DetailEstateViewModel {
                                                                                    sheetPresented: paymentBinding,
                                                                                    paymentModel: nil)
         presentRegisterPaymentSheet = true
+    }
+    
+    func shareAd(huId: String) {
+        guard let hu = estate.habitationalUnits?.first(where: { $0.id.uuidString == huId }) else { return }
+        
+        let items = PromotionalAdShareBuilder.items(for: hu)
+        
+        guard !items.isEmpty else { return }
+        
+        adShareItems = items
+        presentShareAd = true
     }
     
     func goToDetailHabitationalUnit(huId: String) {

@@ -61,6 +61,12 @@ class HabitationalUnit: Identifiable, Equatable, Hashable {
         self.meterCaptures = meterCaptures
     }
     
+    /// A saved ad always has text and its photos (the form blocks saving an incomplete ad).
+    var hasPromotionalAd: Bool {
+        !(adText ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        && !(adPhotoFileNames ?? []).isEmpty
+    }
+    
     static func == (lhs: borrowing HabitationalUnit, rhs: borrowing HabitationalUnit) -> Bool {
         lhs.hashValue == rhs.hashValue
     }

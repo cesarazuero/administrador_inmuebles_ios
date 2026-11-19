@@ -6,6 +6,10 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		DB5FC03A30AE837A00F5440A /* CLAUDE.md in Resources */ = {isa = PBXBuildFile; fileRef = DB5FC03930AE837A00F5440A /* CLAUDE.md */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		DBAB7AB63075301E00AE58E0 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -25,6 +29,7 @@
 
 /* Begin PBXFileReference section */
 		DB16055A30A3CFA0006E9320 /* Administrador-Inmuebles-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Administrador-Inmuebles-Info.plist"; sourceTree = "<group>"; };
+		DB5FC03930AE837A00F5440A /* CLAUDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CLAUDE.md; sourceTree = "<group>"; };
 		DBAB7AA63075301D00AE58E0 /* Administrador Inmuebles.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Administrador Inmuebles.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		DBAB7AB53075301E00AE58E0 /* Administrador InmueblesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Administrador InmueblesTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		DBAB7ABF3075301E00AE58E0 /* Administrador InmueblesUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Administrador InmueblesUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -94,6 +99,7 @@
 		DBAB7A9D3075301C00AE58E0 = {
 			isa = PBXGroup;
 			children = (
+				DB5FC03930AE837A00F5440A /* CLAUDE.md */,
 				DB16055A30A3CFA0006E9320 /* Administrador-Inmuebles-Info.plist */,
 				DBAB7AA83075301D00AE58E0 /* Administrador Inmuebles */,
 				DBAB7AB83075301E00AE58E0 /* Administrador InmueblesTests */,
@@ -224,6 +230,7 @@
 		DBAB7AA43075301D00AE58E0 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				DB5FC03A30AE837A00F5440A /* CLAUDE.md in Resources */,
 			);
 		};
 		DBAB7AB33075301E00AE58E0 /* Resources */ = {

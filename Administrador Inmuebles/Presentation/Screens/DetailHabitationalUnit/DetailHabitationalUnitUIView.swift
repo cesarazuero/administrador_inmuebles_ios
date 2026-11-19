@@ -196,7 +196,7 @@ struct DetailHabitationalUnitUIView: View {
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                MenuRegisterDamageAndPaymentUIView { event in
+                MenuRegisterDamageAndPaymentUIView(isShareAdEnabled: viewModel.hasAd) { event in
                     switch event {
                     case .damage:
                         viewModel.presentDamageSheet()
@@ -218,6 +218,8 @@ struct DetailHabitationalUnitUIView: View {
                     case .registerGas:
                         meterCaptureViewModel.displayMeterCapture(huId: viewModel.huId,
                                                                   service: .gas)
+                    case .shareAd:
+                        viewModel.shareAd()
                     }
                 }
             }
@@ -257,6 +259,10 @@ struct DetailHabitationalUnitUIView: View {
                                 title: pdfName,
                                 shareURL: url)
             }
+        }
+        .sheet(isPresented: $viewModel.presentShareAd) {
+            ActivityView(activityItems: viewModel.adShareItems)
+                .presentationDetents([.medium, .large])
         }
         .alert(phoneCall.titleAlert, isPresented: $phoneCall.showPhoneCallAlert) {
             Button("Aceptar", role: .cancel) { }

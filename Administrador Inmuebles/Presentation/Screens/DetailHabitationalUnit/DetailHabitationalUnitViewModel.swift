@@ -16,6 +16,8 @@ class DetailHabitationalUnitViewModel {
     var presentRegisterDamageSheet = false
     var presentRegisterPaymentSheet = false
     var presentPDFViewer = false
+    var presentShareAd = false
+    private(set) var adShareItems: [Any] = []
     var habitationalUnitRepository: HabitationalUnitRepositoryProtocol
     var phoneNumberTenant: Int?
     var emailTenant: String?
@@ -44,6 +46,21 @@ class DetailHabitationalUnitViewModel {
                 self.pdfName = pdfName
             }
         }
+    }
+    
+    var hasAd: Bool {
+        habitationalUnitRepository.getHabitationalUnitById(id: huId)?.hasPromotionalAd ?? false
+    }
+    
+    func shareAd() {
+        guard let hu = habitationalUnitRepository.getHabitationalUnitById(id: huId) else { return }
+        
+        let items = PromotionalAdShareBuilder.items(for: hu)
+        
+        guard !items.isEmpty else { return }
+        
+        adShareItems = items
+        presentShareAd = true
     }
     
     func goBack() {

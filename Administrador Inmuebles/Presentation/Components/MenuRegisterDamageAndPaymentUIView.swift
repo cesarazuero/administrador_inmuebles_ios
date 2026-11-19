@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct MenuRegisterDamageAndPaymentUIView: View {
+    let isShareAdEnabled: Bool
     let onEventSelected: (RegisterDamagePaymentEvent) -> Void
     
     var body: some View {
@@ -42,6 +43,13 @@ struct MenuRegisterDamageAndPaymentUIView: View {
                 Label(.sendWhatsappTenant, systemImage: "message")
             }
             
+            Button {
+                onEventSelected(.shareAd)
+            } label: {
+                Label("ad_share", systemImage: "square.and.arrow.up")
+            }
+            .disabled(!isShareAdEnabled)
+            
             Menu {
                 Button{
                     onEventSelected(.registerEnergy)
@@ -73,5 +81,5 @@ struct MenuRegisterDamageAndPaymentUIView: View {
 }
 
 #Preview {
-    MenuRegisterDamageAndPaymentUIView(onEventSelected: { event in })
+    MenuRegisterDamageAndPaymentUIView(isShareAdEnabled: true, onEventSelected: { event in })
 }

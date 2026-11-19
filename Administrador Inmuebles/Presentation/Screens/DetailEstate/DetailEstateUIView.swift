@@ -37,7 +37,8 @@ struct DetailEstateUIView: View {
                                 } label: {
                                     ItemHuGridUIView(huName: hu.name,
                                                      tenantName: hu.tenant?.name ?? "",
-                                                     id: hu.id.uuidString) { event in
+                                                     id: hu.id.uuidString,
+                                                     hasPromotionalAd: hu.hasPromotionalAd) { event in
                                         switch event {
                                         case .damage:
                                             viewModel.presentDamageSheet(huId: hu.id.uuidString)
@@ -59,6 +60,8 @@ struct DetailEstateUIView: View {
                                         case .registerGas:
                                             meterCaptureViewModel.displayMeterCapture(huId: hu.id.uuidString,
                                                                                       service: .gas)
+                                        case .shareAd:
+                                            viewModel.shareAd(huId: hu.id.uuidString)
                                         }
                                     }
                                 }
@@ -90,6 +93,10 @@ struct DetailEstateUIView: View {
             if let vm = viewModel.paymentViewModel {
                 RecordPaymentUIView(viewModel: vm)
             }
+        }
+        .sheet(isPresented: $viewModel.presentShareAd) {
+            ActivityView(activityItems: viewModel.adShareItems)
+                .presentationDetents([.medium, .large])
         }
         .alert(phoneCall.titleAlert, isPresented: $phoneCall.showPhoneCallAlert) {
             Button(.accept, role: .cancel) { }
